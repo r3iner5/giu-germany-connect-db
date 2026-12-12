@@ -89,4 +89,4 @@ The milestone was split across the five of us by user story. Mine were 4.1–4.6
 
 ## Still to come
 
-The application layer on top of the database. This README gets updated as it lands.
+The application layer on top of the database. This README gets updated more is added to the project.
