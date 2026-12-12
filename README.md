@@ -1,8 +1,8 @@
 # GIU Germany Connect — database design
 
 **Status: work in progress.** This is a multi-milestone university database project,
-delivered one milestone at a time. Milestone 1 (conceptual and logical design) is
-complete and in this repository; implementation milestones follow.
+delivered one milestone at a time. Milestones 1 and 2 (design, then SQL
+implementation) are complete and in this repository; the application layer follows.
 
 Databases coursework, GIU — Informatics & Computer Science, Winter 2026. Built with a
 five-person team (Team 14).
@@ -59,7 +59,34 @@ dates, eligible programs, required skills, research interests, funding eligibili
 conditions and the rest each become a separate relation rather than a repeating column,
 keeping the design in normal form.
 
+## Milestone 2 — SQL implementation
+
+T-SQL (SQL Server). Run the scripts in this order:
+
+| File | What it does |
+|---|---|
+| [`milestone-2/Tables.sql`](milestone-2/Tables.sql) | Schema — 66 tables, with foreign keys, unique and check constraints |
+| [`milestone-2/Insertions.sql`](milestone-2/Insertions.sql) | Sample data across every table |
+| [`milestone-2/Procedures.sql`](milestone-2/Procedures.sql) | 82 stored procedures and 49 table-valued functions |
+| [`milestone-2/Executions.sql`](milestone-2/Executions.sql) | Driver script exercising the procedures end to end |
+
+`Tables.sql` drops in reverse dependency order before creating, so it re-runs cleanly
+against an existing database.
+
+The procedures cover the full workflow the design was built for: registering the four
+person types, publishing opportunities, applying and uploading documents, scheduling
+interviews, converting an accepted application into a participation, recording mobilities
+and course equivalencies, planning professor visits with agenda items, and tracking
+research projects, funding and outputs. Reporting functions sit alongside them for the
+coordinator and management dashboards.
+
+All sample data is fictional — the email addresses use reserved `.example` domains.
+
+### My contribution
+
+The milestone was split across the five of us by user story. Mine were 4.1–4.6,
+4.8–4.16, 5.1–5.4, 5.7, 5.8 and 7.1–7.5.
+
 ## Still to come
 
-Later milestones cover the SQL implementation — DDL, constraints, queries, stored
-procedures — and the application layer on top. This README gets updated as those land.
+The application layer on top of the database. This README gets updated as it lands.
